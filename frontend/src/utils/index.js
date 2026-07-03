@@ -118,7 +118,7 @@ export function htmlToText(html) {
 }
 
 export function getEditorTools() {
-	return {
+	const tools = {
 		header: {
 			class: Header,
 			config: {
@@ -250,6 +250,21 @@ export function getEditorTools() {
 				},
 			},
 		},
+	}
+
+	tools.markdown.config = {
+		...(tools.markdown.config || {}),
+		embedServices: tools.embed.config.services,
+	}
+
+	const extraTools =
+		window.LmsEditorBridge?.getExtraTools?.() ||
+		window.__lmsExtraEditorTools ||
+		{}
+
+	return {
+		...tools,
+		...extraTools,
 	}
 }
 
