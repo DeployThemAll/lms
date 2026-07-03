@@ -91,6 +91,7 @@ onMounted(() => {
 	editor.value = renderEditor('content')
 	window.__lmsEditor = editor.value
 	instructorEditor.value = renderEditor('instructor-notes')
+	window.__lmsInstructorEditor = instructorEditor.value
 	window.addEventListener('keydown', keyboardShortcut)
 	enablePlyr()
 })
@@ -191,6 +192,8 @@ const keyboardShortcut = (e) => {
 onBeforeUnmount(() => {
 	clearInterval(autoSaveInterval)
 	window.removeEventListener('keydown', keyboardShortcut)
+	window.__lmsEditor = null
+	window.__lmsInstructorEditor = null
 })
 
 const newLessonResource = createResource({
